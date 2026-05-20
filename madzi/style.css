@@ -1,0 +1,507 @@
+/* ==========================================================================
+   1. DEFINIRE VARIABILE & RESETARE (Stil Elegant Islandez - Gheață și Foc)
+   ========================================================================== */
+:root {
+    --glacial-blue: #a3e2f7;     /* Albastru deschis de ghețar */
+    --iceland-blue: #003897;     /* Albastrul profund din steagul Islandei */
+    --lava-orange: #ff4500;      /* Portocaliu/roșu incandescent de lavă */
+    --ink-black: #111827;        /* Negru intens (lavă răcită/text) */
+    --arctic-white: #f9fafb;     /* Fundal ultra-curat, alb arctic */
+    --slate-gray: #4b5563;       /* Griul stâncilor vulcanice */
+    --aurora-green: #39ff14;     /* Verde neon pentru accente Aurora Boreală / Premium */
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--arctic-white);
+    color: var(--ink-black);
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   2. BARA DE NAVIGARE (STICKY + PREMIUM)
+   ========================================================================== */
+.site-header {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.steag-cerc {
+    width: 20px;
+    height: 20px;
+    background-color: var(--iceland-blue);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.logo-text {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.logo-text span {
+    color: var(--iceland-blue);
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.nav-meniu ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-meniu a {
+    text-decoration: none;
+    color: var(--slate-gray);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    position: relative;
+    padding: 0.25rem 0;
+}
+
+.nav-meniu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--iceland-blue);
+    transition: var(--transition);
+}
+
+.nav-meniu a:hover {
+    color: var(--iceland-blue);
+}
+
+.nav-meniu a:hover::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   3. SECȚIUNE HERO IMPACT VIZUAL
+   ========================================================================== */
+.hero-section {
+    height: 70vh;
+    /* Imagine de fundal cu o cascadă/auroră din Islanda */
+    background: url('https://images.unsplash.com/photo-1504893524553-ac55fce698be?q=80&w=1600') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 0 1.5rem;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(17, 24, 39, 0.5), rgba(17, 24, 39, 0.8));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+}
+
+.badge-tema {
+    background-color: var(--lava-orange);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: #e5e7eb;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.btn-exploreaza {
+    display: inline-block;
+    background-color: white;
+    color: var(--ink-black);
+    text-decoration: none;
+    padding: 0.85rem 2.25rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-exploreaza:hover {
+    background-color: var(--iceland-blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. STRUCTURĂ CONȚINUT & CARDURI PREMIUM (Grid responsive)
+   ========================================================================== */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.sectiune-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.sectiune-header h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--ink-black);
+    margin-bottom: 0.5rem;
+}
+
+.subtitlu {
+    color: var(--slate-gray);
+    font-size: 1.1rem;
+}
+
+.grid-destinatii {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 5rem;
+}
+
+.card-premium {
+    background-color: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    border: 1px solid #f1f5f9;
+}
+
+.card-premium:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-placeholder {
+    height: 200px;
+    background-color: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+/* Gradienturi noi adaptate locațiilor din Islanda */
+.reykjavik-bg { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+.cercul-de-aur-bg { background: linear-gradient(135deg, #f857a6 0%, #ff5858 100%); }
+.lagoon-bg { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+
+/* Păstrare compatibilitate veche în caz că nu ai redenumit clasele în HTML */
+.tokyo-bg { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+.kyoto-bg { background: linear-gradient(135deg, #f857a6 0%, #ff5858 100%); }
+.osaka-bg { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+
+.card-corp {
+    padding: 1.75rem;
+}
+
+.card-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--iceland-blue);
+    background-color: #eff6ff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+}
+
+.card-corp h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+    color: var(--ink-black);
+}
+
+.card-corp p {
+    color: var(--slate-gray);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   5. FILOSOFIE (2 Coloane & Acordion)
+   ========================================================================== */
+.sectiune-text {
+    margin-bottom: 5rem;
+    background-color: white;
+    padding: 3rem;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+}
+
+.grid-doua-coloane {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.acordion-concepte {
+    margin-top: 1.5rem;
+}
+
+.concept-item {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1.25rem 0;
+}
+
+.concept-item:last-child {
+    border-bottom: none;
+}
+
+.concept-item h4 {
+    font-size: 1.15rem;
+    color: var(--iceland-blue);
+    margin-bottom: 0.5rem;
+}
+
+.caseta-premium-info {
+    background-color: var(--ink-black);
+    color: white;
+    padding: 2.25rem;
+    border-radius: var(--radius);
+    border-top: 5px solid var(--glacial-blue);
+}
+
+.caseta-premium-info h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+    letter-spacing: 0.5px;
+}
+
+.lista-eleganta {
+    list-style: none;
+}
+
+.lista-eleganta li {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    color: #d1d5db;
+}
+
+.lista-eleganta span {
+    color: var(--glacial-blue);
+    font-weight: bold;
+    font-family: monospace;
+}
+
+/* ==========================================================================
+   6. GASTRONOMIE
+   ========================================================================== */
+.sectiune-gastronomie {
+    margin-bottom: 5rem;
+}
+
+.grid-mancare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.articol-mancare {
+    text-align: center;
+    background-color: white;
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    border: 1px solid #f1f5f9;
+}
+
+.icon-mancare {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.articol-mancare h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+/* ==========================================================================
+   7. TABEL ȘI ELEMENTE TEHNICE (DECLARAȚIE AI)
+   ========================================================================== */
+.sectiune-tabel {
+    margin-bottom: 2rem;
+}
+
+.tabel-container-premium {
+    width: 100%;
+    overflow-x: auto;
+    box-shadow: var(--card-shadow);
+    border-radius: var(--radius);
+    background-color: white;
+    margin-bottom: 2.5rem;
+}
+
+.tabel-elegant {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.tabel-elegant th, .tabel-elegant td {
+    padding: 1.25rem 1.5rem;
+}
+
+.tabel-elegant th {
+    background-color: #1f2937;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.tabel-elegant tr {
+    border-bottom: 1px solid #e5e7eb;
+    transition: var(--transition);
+}
+
+.tabel-elegant tr:hover {
+    background-color: #f8fafc;
+}
+
+.tabel-elegant tr:last-child {
+    border-bottom: none;
+}
+
+.declaratie-ai-premium {
+    background-color: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 1.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #14532d;
+}
+
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+.site-footer {
+    background-color: var(--ink-black);
+    color: #9ca3af;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--iceland-blue);
+}
+
+.footer-continut strong {
+    color: white;
+}
+
+.an-curent {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: #4b5563;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   9. MEDIA QUERIES (ADAPTARE ECRANE MOBILE)
+   ========================================================================== */
+@media (max-width: 968px) {
+    .grid-doua-coloane {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .nav-meniu ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-section {
+        height: 55vh;
+    }
+
+    .hero-content h1 {
+        font-size: 2.25rem;
+    }
+
+    .main-content {
+        padding: 2rem 1rem;
+    }
+    
+    .sectiune-text {
+        padding: 1.5rem;
+    }
+}
